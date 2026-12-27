@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090919">
+<title>星启2027 · 让新年由你点亮</title>
+<meta name="description" content="用双手汇聚星光，珍藏照片，送出你的新年祝福。">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="experience" aria-label="星启2027星空互动">
+<canvas id="universe" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i></span><div><strong>星启 2027</strong><small>STARLIGHT · NEW YEAR</small></div></div>
+  <div class="top-actions"><span id="camBadge" class="status"><span></span> 手势未开启</span><button class="icon-btn immersive-btn" id="immersive" aria-label="隐藏控制中心" aria-pressed="false" title="沉浸模式（H）">◐ <span>沉浸</span></button><button class="icon-btn" id="fullscreen" aria-label="全屏" title="全屏">⛶</button><button class="top-button" id="openEditor">自定义祝福</button></div>
+</header>
+<section class="greeting" id="greeting" aria-live="polite"><div class="eyebrow"><span></span> A NEW BEGINNING <span></span></div><p id="recipientDisplay"></p><h1 id="wishDisplay">愿新的一年，心中有光，所行皆坦途。</h1><p class="small-caption" id="modeCaption">让万千星光，汇成新年的第一束光。</p></section>
+<div class="camera" id="camera" hidden><video id="video" playsinline muted></video><canvas id="handCanvas"></canvas><div class="camera-caption" id="gestureLabel">等待手势</div></div>
+<nav class="dock" aria-label="星空交互">
+<button id="gather" class="dock-btn active" aria-pressed="true"><span class="glyph">✧</span><span>聚合</span><small>握拳 · 1</small></button>
+<button id="scatter" class="dock-btn" aria-pressed="false"><span class="glyph">◌</span><span>银河</span><small>张掌 · 2</small></button>
+<button id="photos" class="dock-btn" aria-pressed="false"><span class="glyph">▣</span><span>星球相册</span><small>挥手 · 3</small></button>
+<button id="bless" class="dock-btn gold" aria-pressed="false"><span class="glyph">✌</span><span>点亮祝福</span><small>比耶 · 4</small></button>
+</nav>
+<div class="bottom"><button id="toggleCamera" class="camera-btn"><span class="camera-icon" aria-hidden="true"></span> 开启手势</button><span class="hint" id="hint">拖动星空 · 键盘 1–4 · H 隐藏控制中心</span><button id="snapshot" class="subtle">保存星空</button><button id="help" class="subtle">手势指南</button></div>
+<section id="photoControls" class="photo-controls" hidden><button id="prevPhoto" aria-label="上一张照片">‹</button><span id="photoCount">星球相册</span><button id="nextPhoto" aria-label="下一张照片">›</button></section>
+</main>
+<aside id="editor" class="panel" aria-label="自定义祝福" hidden>
+<div class="panel-head"><div><div class="label">MAKE IT YOURS</div><h2>把祝福写进星空</h2></div><button id="closeEditor" class="icon-btn" aria-label="关闭">×</button></div>
+<div class="panel-scroll">
+<label for="recipient">收件人</label><input id="recipient" maxlength="40" placeholder="给特别的你（选填）">
+<label for="wish">新年祝福语</label><textarea id="wish" rows="4" maxlength="180" placeholder="写下新年的心愿"></textarea>
+<div class="label-row"><label>星光色彩</label><span id="themeName">鎏金星河</span></div>
+<div class="themes" role="group" aria-label="星光色彩"><button data-theme="gold" class="swatch active" aria-label="鎏金星河" title="鎏金星河" style="--sw:#f6cc82"></button><button data-theme="blue" class="swatch" aria-label="冰蓝星云" title="冰蓝星云" style="--sw:#82cbff"></button><button data-theme="rose" class="swatch" aria-label="玫瑰星尘" title="玫瑰星尘" style="--sw:#ff9db4"></button><button data-theme="violet" class="swatch" aria-label="紫罗兰星海" title="紫罗兰星海" style="--sw:#b2a0ff"></button></div>
+<div class="custom-color" id="customColorArea"><label for="particleColor">自定义粒子颜色</label><div class="color-fields"><input type="color" id="particleColor" aria-label="选择任意粒子颜色" value="#f6cc82"><input type="text" id="hexColor" aria-label="粒子颜色HEX色号" value="#F6CC82" maxlength="7" spellcheck="false" placeholder="#F6CC82"><button type="button" id="applyColor">应用颜色</button></div><small>可拾取任意颜色，或直接输入 HEX 色号。</small></div>
+<div class="label-row"><label>照片星球</label><span id="uploadCount">0 / 12</span></div>
+<label class="upload" for="fileInput"><span>＋</span> 添加照片 <small>最多12张，照片在本机处理</small></label><input id="fileInput" type="file" accept="image/*" multiple hidden>
+<div id="thumbs" class="thumbs" aria-label="已添加的照片"></div>
+<p class="privacy">照片和祝福仅保存在当前浏览器中；摄像头图像也仅在本地用于识别手势，不上传。</p>
+<p id="storageInfo" class="storage-info" role="status"></p>
+</div>
+<button id="saveClose" class="primary">点亮我的2027</button>
+</aside>
+<div id="shade" class="shade" hidden></div>
+<dialog id="guide"><h2>用手势，操控你的星空</h2><div class="guide-grid"><div><b>✊ 握拳</b><span>聚合为 2027</span></div><div><b>✋ 张开手掌</b><span>散开成为银河</span></div><div><b>🤏 捏合</b><span>拖动视角、旋转星球</span></div><div><b>👋 左右挥手</b><span>切换相册照片</span></div><div><b>✌ 单手比耶</b><span>点亮祝福和烟花</span></div></div><p>首次开启需允许摄像头。光线充足、手掌完整入镜时识别更稳定；也可以完全使用按钮、鼠标或触屏。点击「沉浸」可隐藏控制中心，轻点星空、按 H 或 Esc 恢复。</p><button id="closeGuide" class="primary">我知道了</button></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="./app.js"></script>
+</body></html>
